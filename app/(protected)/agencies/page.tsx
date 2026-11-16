@@ -18,8 +18,7 @@ const benefits: Benefit[] = [
     {
         icon: DollarSign,
         title: "Make money",
-        description:
-            "Manage your clients' data spend using ADXC, and earn up to 20% of ADXC's net revenue from them.",
+        description: "Manage your clients' data spend using ADXC, and earn up to 10% revenue from them.",
     },
     {
         icon: PiggyBank,
