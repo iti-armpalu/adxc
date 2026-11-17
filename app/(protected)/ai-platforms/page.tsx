@@ -5,6 +5,7 @@ import { DataCoverage } from "@/components/sections/data-coverage";
 import { HowItWorks, type HowItWorksStep } from "@/components/sections/how-it-works";
 import { Benefits, type Benefit } from "@/components/sections/benefits";
 import { AI_PLATFORM_STATS, DATA_ACCESS_STATS } from "@/lib/stats";
+import { ArrCalculator } from "./_components/arr-calculator";
 
 const steps: HowItWorksStep[] = [
   { title: "Agent Connection", description: "Customer connects ADXC to their chosen AI agent (e.g. Miro)." },
@@ -65,6 +66,8 @@ export default function AiPlatformsPage() {
       />
 
       <Benefits className="bg-primary-subtle" title="Make your agents more valuable, trusted and differentiated" benefits={benefits} />
+
+      <ArrCalculator className="bg-card" />
     </>
   );
 }
