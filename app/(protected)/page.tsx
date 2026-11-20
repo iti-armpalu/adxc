@@ -13,7 +13,7 @@ import { MarketSize } from "@/components/sections/market-size";
 import { SolutionIntro } from "@/components/sections/solution-intro";
 import { StakeholderBenefits } from "@/components/sections/stakeholder-benefits";
 import { Traction } from "@/components/sections/traction";
-import { MiroDemo } from "@/components/sections/miro-demo";
+import { AiToolDemos } from "@/components/sections/ai-tool-demos";
 import { RevenueModel } from "@/components/sections/revenue-model";
 
 
@@ -35,7 +35,7 @@ export default function HomePage() {
 
             <SolutionIntro />
 
-            <MiroDemo className="bg-primary-subtle" />
+            <AiToolDemos className="bg-primary-subtle" />
 
             <AdxcApproach />
 
