@@ -6,7 +6,6 @@ import { CompetitiveAdvantage } from "@/components/sections/competitive-advantag
 import { SalesMarketing } from "@/components/sections/sales-marketing";
 import { Team } from "@/components/sections/team";
 import { Advisors } from "@/components/sections/advisors";
-import { VideoDemos } from "@/components/sections/video-demos";
 import { AdxcApproach } from "@/components/sections/adxc-approach";
 import { MarketSize } from "@/components/sections/market-size";
 import { SolutionIntro } from "@/components/sections/solution-intro";
@@ -48,8 +47,6 @@ export default function HomePage() {
             <Team />
 
             <Advisors />
-
-            <VideoDemos />
         </>
     );
 }
