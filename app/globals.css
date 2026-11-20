@@ -840,3 +840,13 @@
     opacity: 0;
   }
 }
+/* Revenue model split connector: a dot travels down the stem, along the split line
+   and down into its segment. --x is the segment centre (%), set inline per dot. */
+@keyframes adxc-branch {
+  0% { left: 50%; top: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  40% { left: 50%; top: 50%; }
+  70% { left: var(--x); top: 50%; }
+  92% { opacity: 1; }
+  100% { left: var(--x); top: 100%; opacity: 0; }
+}
