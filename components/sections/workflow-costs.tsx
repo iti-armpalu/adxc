@@ -48,14 +48,14 @@ export function WorkflowCosts() {
                 {/* Heading + hint */}
                 <div className="mx-auto mb-10 max-w-3xl text-center">
                     <h2 className="text-balance text-primary">
-                        See how much it costs to buy the data needed at each stage of the marketing workflow
+                        Why? The data sits behind subscriptions most businesses can&apos;t afford
                     </h2>
                     <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
                         <span className="relative flex size-2 shrink-0">
                             <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
                             <span className="relative inline-flex size-2 rounded-full bg-primary" />
                         </span>
-                        Select tasks to see which data providers they need and what it costs
+                        Select tasks to see which data providers cover what tasks, and how much subscriptions cost
                     </p>
                 </div>
 

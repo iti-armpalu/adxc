@@ -30,13 +30,6 @@ export default function HomePage() {
                 stats={GENERIC_AI_STATS}
             />
 
-            <Stats
-                className="bg-card"
-                layout="list"
-                title="Why? The data sits behind subscriptions most businesses can't afford"
-                stats={WHY_STATS}
-            />
-
             <WorkflowCosts />
 
             <SolutionIntro className="bg-primary-subtle" />
