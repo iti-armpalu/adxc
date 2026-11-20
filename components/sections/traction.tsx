@@ -31,7 +31,7 @@ export function Traction({ className }: { className?: string }) {
                                         </span>
                                     </div>
                                     <p className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
-                                        $450k <span className="text-base font-medium text-foreground-alt">raised</span>
+                                        $400k <span className="text-base font-medium text-foreground-alt">raised</span>
                                     </p>
                                     <p className="mt-1 flex items-center justify-between text-sm text-muted-foreground">
                                         SAFE
