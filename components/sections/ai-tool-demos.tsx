@@ -15,7 +15,7 @@ const DEMOS = [
         tool: "Gemini",
         id: GEMINI_DEMO_VIDEO_ID,
         title: "Gemini x ADXC demo",
-        poster: undefined, // TODO: add thumbnail once the video is uploaded
+        poster: "/youtube-thumbnail-adxc-gemini-demo.png",
     },
 ];
 
