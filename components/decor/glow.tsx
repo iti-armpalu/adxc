@@ -1,5 +1,6 @@
-// Diagonal grid + brand glow. Parent needs `relative isolate overflow-hidden`.
-export function GridGlow() {
+// Soft brand glow in the top-right corner, fading diagonally.
+// Parent needs `relative isolate overflow-hidden`.
+export function Glow() {
     return (
         <div
             aria-hidden
@@ -9,7 +10,6 @@ export function GridGlow() {
                 WebkitMaskImage: "linear-gradient(135deg, transparent 35%, black 65%)",
             }}
         >
-            <div className="absolute inset-0 bg-grid opacity-20" />
             <div className="absolute -right-1/4 -top-1/4 size-[800px] rounded-full bg-[radial-gradient(circle,var(--color-brand-200)_0%,transparent_70%)] opacity-40" />
         </div>
     );

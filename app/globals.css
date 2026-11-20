@@ -475,7 +475,6 @@
     --heading: var(--primary);
     --primary-subtle: var(--color-brand-50);
     --primary-muted: var(--color-brand-200);
-    --grid-tint: #CF6F94;
   }
 
   /* Responsive layout overrides */
@@ -568,7 +567,6 @@
     --heading: var(--color-purple-800);
     --primary-subtle: var(--color-purple-50);
     --primary-muted: var(--color-purple-200);
-    --grid-tint: var(--color-purple-400);
   }
 
   [data-persona="agencies"] {
@@ -580,7 +578,6 @@
     /* #944712 */
     --primary-subtle: var(--color-orange-50);
     --primary-muted: var(--color-orange-200);
-    --grid-tint: var(--color-orange-400);
   }
 
   [data-persona="ai-platforms"] {
@@ -592,7 +589,6 @@
     /* #005660 */
     --primary-subtle: var(--color-cyan-50);
     --primary-muted: var(--color-cyan-200);
-    --grid-tint: var(--color-cyan-400);
   }
 
   [data-persona="data-providers"] {
@@ -604,7 +600,6 @@
     /* #192535 */
     --primary-subtle: var(--color-blue-50);
     --primary-muted: var(--color-blue-200);
-    --grid-tint: var(--color-blue-400);
   }
 
   /* Force ADXC brand colours inside persona pages (e.g. data-flow diagram) */
@@ -615,7 +610,6 @@
     --heading: var(--color-brand-600);
     --primary-subtle: var(--color-brand-50);
     --primary-muted: var(--color-brand-200);
-    --grid-tint: #CF6F94;
   }
 
   /* ----------------------------------------------------------
@@ -684,56 +678,6 @@
     text-transform: uppercase;
   }
 
-}
-
-/* ============================================================
-   PROJECT UTILITIES
-   bg-grid / bg-grid-sm / bg-grid-lg
-   Dot-grid background pattern. Rectangular cells (wider than
-   tall). Color refs the brand-400 hex directly via oklch so
-   no HSL channel vars are needed.
-   ============================================================ */
-@layer utilities {
-  .bg-grid {
-    --grid-w: 112px;
-    /* cell width  — wider for rectangular feel */
-    --grid-h: 64px;
-    /* cell height — shorter than width          */
-    --grid-dot: 4px;
-    /* --grid-color: #CF6F94; */
-    --grid-color: var(--grid-tint);
-    /* brand-400 */
-    background-image:
-      radial-gradient(circle, oklch(from var(--grid-color) l c h / 0.95) var(--grid-dot), transparent calc(var(--grid-dot) + 1px)),
-      radial-gradient(circle, oklch(from var(--grid-color) l c h / 0.90) var(--grid-dot), transparent calc(var(--grid-dot) + 1px)),
-      radial-gradient(circle, oklch(from var(--grid-color) l c h / 0.88) var(--grid-dot), transparent calc(var(--grid-dot) + 1px)),
-      linear-gradient(to right, oklch(from var(--grid-color) l c h / 0.25) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(from var(--grid-color) l c h / 0.25) 1px, transparent 1px);
-    background-size:
-      calc(var(--grid-w) * 5) calc(var(--grid-h) * 3),
-      calc(var(--grid-w) * 4) calc(var(--grid-h) * 6),
-      calc(var(--grid-w) * 7) calc(var(--grid-h) * 4),
-      var(--grid-w) var(--grid-h),
-      var(--grid-w) var(--grid-h);
-    background-position:
-      calc(var(--grid-w) * -0.5) calc(var(--grid-h) * 0.5),
-      calc(var(--grid-w) * -1.0) calc(var(--grid-h) * 1.0),
-      calc(var(--grid-w) * 0.5) calc(var(--grid-h) * -1.0),
-      0 0,
-      0 0;
-  }
-
-  .bg-grid-sm {
-    --grid-w: 80px;
-    --grid-h: 48px;
-    --grid-dot: 3px;
-  }
-
-  .bg-grid-lg {
-    --grid-w: 176px;
-    --grid-h: 96px;
-    --grid-dot: 6px;
-  }
 }
 
 /* ============================================================

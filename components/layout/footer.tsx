@@ -25,7 +25,7 @@ export function Footer() {
 
     return (
         <footer className="adxc-brand relative isolate overflow-hidden bg-brand-700 text-primary-foreground">
-            {/* Halo glow + grid */}
+            {/* Halo glow */}
             <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 -z-10 opacity-40"
@@ -34,7 +34,6 @@ export function Footer() {
                         "radial-gradient(ellipse 60% 90% at 70% 100%, var(--color-brand-400) 0%, transparent 70%)",
                 }}
             />
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-20" />
 
             <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:gap-16">

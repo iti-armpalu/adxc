@@ -1,4 +1,4 @@
-import { GridGlow } from "@/components/decor/grid-glow";
+import { Glow } from "@/components/decor/glow";
 
 type Props = {
     title: string;
@@ -9,7 +9,7 @@ type Props = {
 export function Hero({ title, description, children }: Props) {
     return (
         <section className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden">
-            <GridGlow />
+            <Glow />
 
             <div className="mx-auto w-full max-w-7xl px-4 py-16 text-center sm:px-6">
                 <h1 className="mx-auto max-w-5xl text-balance text-3xl leading-tight sm:text-4xl">

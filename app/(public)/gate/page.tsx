@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GateForm } from "@/components/gate/gate-form";
-import { GridGlow } from "@/components/decor/grid-glow";
+import { Glow } from "@/components/decor/glow";
 
 export const metadata: Metadata = {
   title: "Investor Access | ADXC",
@@ -15,7 +15,7 @@ export default async function GatePage({ searchParams }: GatePageProps) {
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-12">
-      <GridGlow />
+      <Glow />
 
       <div className="w-full max-w-lg text-center">
         {/* Plain <img> per established pattern for SVGs */}
