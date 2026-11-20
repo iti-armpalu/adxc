@@ -35,11 +35,11 @@ export default function HomePage() {
 
             <SolutionIntro />
 
+            <MiroDemo className="bg-primary-subtle" />
+
             <AdxcApproach />
 
             <RevenueModel />
-
-            <MiroDemo className="bg-primary-subtle" />
 
             <StakeholderBenefits className="bg-card" />
 
