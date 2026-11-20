@@ -36,7 +36,7 @@ export default function HomePage() {
 
             <AdxcApproach />
 
-            <RevenueModel />
+            <RevenueModel className="bg-primary-subtle" />
 
             <CompetitiveAdvantage className="bg-card" />
 
