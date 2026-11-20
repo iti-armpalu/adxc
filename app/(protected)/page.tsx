@@ -1,6 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { Stats } from "@/components/sections/stats";
-import { GENERIC_AI_STATS, WHY_STATS } from "@/lib/stats";
+import { GENERIC_AI_STATS } from "@/lib/stats";
 import { WorkflowCosts } from "@/components/sections/workflow-costs";
 import { FinancialProjections } from "@/components/sections/financial-projections";
 import { CompetitiveAdvantage } from "@/components/sections/competitive-advantage";
@@ -32,7 +32,7 @@ export default function HomePage() {
 
             <WorkflowCosts />
 
-            <SolutionIntro className="bg-primary-subtle" />
+            <SolutionIntro />
 
             <AdxcApproach />
 
