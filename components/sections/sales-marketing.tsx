@@ -39,7 +39,7 @@ const CHANNELS: Channel[] = [
         live: true,
         standout: "MOU with first referral agency secured",
         description:
-            "We have already secured a relationship with an agency that has an annual revenue of more than $500M and a global client footprint.",
+            "We have already secured a reseller arrangement with the same agency (with ARR >$500M & global client footprint), with a revenue share agreement. The same terms are in place for any agency who directs client data spend through ADXC.",
     },
     {
         name: "SME self-serve",
