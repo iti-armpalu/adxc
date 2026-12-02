@@ -9,7 +9,7 @@ type Channel = {
     status: string;
     live: boolean;
     standout?: string;
-    description?: string;
+    description?: string | string[]; // array = separate paragraphs
     images?: { src: string; alt: string }[];
     statement?: string;
 };
@@ -45,6 +45,10 @@ const CHANNELS: Channel[] = [
         name: "SME self-serve",
         status: "In Beta",
         live: true,
+        description: [
+            "ADXC can be plugged in to any AI tool with MCP connectors. From February ADXC will be available on the Google Gemini Marketplace, and marketing activities will drive self service access inside other popular tools like Claude, ChatGPT & Copilot.",
+            "ADXC will also be available for anyone building their own agents and AI tools to connect instantly. We have a fast growing pipeline of smaller AI tools wanting to integrate ADXC at the earliest opportunity, and who can also earn a revenue share for usage inside their tool.",
+        ],
     },
 ];
 
@@ -145,7 +149,11 @@ function ChannelDetails({ channel }: { channel: Channel }) {
             )}
 
             {channel.description && (
-                <p className="mt-3 leading-relaxed text-foreground-alt">{channel.description}</p>
+                <div className="mt-3 space-y-3 leading-relaxed text-foreground-alt">
+                    {[channel.description].flat().map((para) => (
+                        <p key={para}>{para}</p>
+                    ))}
+                </div>
             )}
 
             {channel.images && (
