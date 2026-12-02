@@ -7,7 +7,6 @@ import {
     AGENCY_TIERS,
     agencyAnnualRevenue,
     agencyEarningsPerClient,
-    agencyTotals,
     type AgencyTierState,
 } from "@/lib/calculator/agencies";
 import { formatUsd } from "@/lib/calculator/format";
@@ -18,15 +17,9 @@ const DEFAULTS = Object.fromEntries(
 
 export function RevenueCalculator({ className }: { className?: string }) {
     const [state, setState] = useState(DEFAULTS);
-    const totals = agencyTotals(state);
 
     const update = (id: keyof AgencyTierState, key: "clients" | "spend", value: number) =>
         setState((prev) => ({ ...prev, [id]: { ...prev[id], [key]: value } }));
-
-    const summary =
-        totals.clients === 0
-            ? "No clients added yet."
-            : `${totals.clients.toLocaleString("en-US")} ${totals.clients === 1 ? "client" : "clients"} · ${formatUsd(totals.spend)} client spend.`;
 
     return (
         <CalculatorSection
@@ -35,7 +28,7 @@ export function RevenueCalculator({ className }: { className?: string }) {
             description="Agencies earn up to 10% of their clients' spend on data via ADXC, paid as cashback or ADXC platform tokens. Set your client numbers and typical spend by client size."
             resultLabel="revenue"
             annual={agencyAnnualRevenue(state)}
-            note={`${summary} Calculated at the full 10% share: number of clients × average annual research spend × 10%, summed across client sizes.`}
+            note="Estimated revenue at the full 10% share of your clients' annual research spend, by client size."
         >
             <div className="space-y-3">
                 {AGENCY_TIERS.map((tier) => (
