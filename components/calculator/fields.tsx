@@ -20,6 +20,7 @@ type SliderFieldProps = {
     max: number;
     step: number;
     format?: (n: number) => string;
+    compact?: boolean; // smaller value, no min/max row — for dense multi-slider layouts
 };
 
 export function SliderField({
@@ -30,14 +31,24 @@ export function SliderField({
     max,
     step,
     format = (n) => n.toLocaleString("en-US"),
+    compact = false,
 }: SliderFieldProps) {
     return (
-        <div>
-            <div className="mb-4 flex items-baseline justify-between gap-4">
+        // compact: fill the grid cell and pin the slider to the bottom so side-by-side
+        // sliders line up even when one label wraps to two lines
+        <div className={cn(compact && "flex h-full flex-col")}>
+            <div className={cn("flex items-baseline justify-between gap-4", compact ? "mb-3" : "mb-4")}>
                 <span className={LABEL}>{label}</span>
-                <span className={VALUE}>{format(value)}</span>
+                <span
+                    className={
+                        compact ? "text-lg font-semibold tabular-nums text-primary" : VALUE
+                    }
+                >
+                    {format(value)}
+                </span>
             </div>
             <Slider
+                className={cn(compact && "mt-auto")}
                 aria-label={label}
                 value={[value]}
                 onValueChange={([v]) => onChange(v)}
@@ -45,10 +56,12 @@ export function SliderField({
                 max={max}
                 step={step}
             />
-            <div className="mt-3 flex justify-between text-xs text-muted-foreground">
-                <span>{format(min)}</span>
-                <span>{format(max)}</span>
-            </div>
+            {!compact && (
+                <div className="mt-3 flex justify-between text-xs text-muted-foreground">
+                    <span>{format(min)}</span>
+                    <span>{format(max)}</span>
+                </div>
+            )}
         </div>
     );
 }
