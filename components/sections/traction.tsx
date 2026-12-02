@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Check, Sprout } from "lucide-react";
 import { getPersona } from "@/lib/personas";
 import { cn } from "@/lib/utils";
@@ -141,6 +142,20 @@ export function Traction({ className }: { className?: string }) {
                                     <img src="/miro-logo.svg" alt="Miro" className="h-7 w-24 shrink-0 object-contain object-left" />
                                     <span className="text-sm text-foreground-alt">
                                         Co-marketing + GTM agreed. Miro&apos;s sales team incentivised on ADXC from Feb &apos;27.
+                                    </span>
+                                </li>
+                                <li className="flex items-start gap-4">
+                                    {/* PNG (no SVG available) — next/image for optimisation */}
+                                    <Image
+                                        src="/gemini-logo.png"
+                                        alt="Google Gemini"
+                                        width={3840}
+                                        height={867}
+                                        sizes="96px"
+                                        className="h-7 w-24 shrink-0 object-contain object-left"
+                                    />
+                                    <span className="text-sm text-foreground-alt">
+                                        Google partner. Soon available in the Gemini Marketplace.
                                     </span>
                                 </li>
                                 <li className="flex items-start gap-4">
