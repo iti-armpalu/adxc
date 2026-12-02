@@ -3,7 +3,7 @@
 import { ArrowUpRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemoVideo } from "@/components/demo/demo-video-provider";
-import { DEMO_VIDEO_URL, PROTOTYPE_URL } from "@/lib/demo";
+import { MIRO_DEMO_EMBED_URL, PROTOTYPE_URL } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -22,7 +22,7 @@ const wrapperClass = {
 export function DemoActions({
     layout = "inline",
     onAction,
-    videoUrl = DEMO_VIDEO_URL,
+    videoUrl = MIRO_DEMO_EMBED_URL,
     prototypeUrl = PROTOTYPE_URL,
 }: Props) {
     const { openVideo } = useDemoVideo();
@@ -37,11 +37,11 @@ export function DemoActions({
                 className={btnClass}
                 onClick={() => {
                     onAction?.();
-                    openVideo(videoUrl, "ADXC prototype demo");
+                    openVideo(videoUrl, "ADXC in action: Miro demo");
                 }}
             >
                 <Play className="size-4" />
-                Watch the prototype
+                Watch ADXC in action
             </Button>
 
             <Button size={size} asChild className={btnClass}>
