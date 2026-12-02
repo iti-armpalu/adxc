@@ -5,6 +5,13 @@ import { cn } from "@/lib/utils";
 const accent = (...routes: string[]) =>
     routes.map((r) => getPersona(r)?.color).filter(Boolean) as string[];
 
+// Launch roadmap — "now" is the current stage
+const LAUNCH_STAGES = [
+    { stage: "Alpha", date: "Nov '26", status: "done" },
+    { stage: "Beta", date: "Dec '26", status: "now" },
+    { stage: "Full launch", date: "Feb '27", status: "upcoming" },
+] as const;
+
 export function Traction({ className }: { className?: string }) {
     return (
         <section className={cn(className)}>
@@ -57,7 +64,7 @@ export function Traction({ className }: { className?: string }) {
                             </div>
                         </Tile>
 
-                        <Tile label="Product" className="lg:col-span-4">
+                        <Tile label="Product" className="lg:col-span-3">
                             <ul className="divide-y">
                                 {["V1 platform built & working", "Integrated with key partners", "Patent pending technology"].map(
                                     (item) => (
@@ -70,20 +77,32 @@ export function Traction({ className }: { className?: string }) {
                             </ul>
                         </Tile>
 
-                        <Tile label="Launching" className="lg:col-span-3">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="border-t-4 border-primary pt-3">
-                                    <p className="text-2xl font-semibold text-foreground">Nov &apos;26</p>
-                                    <p className="mt-1 flex items-center gap-2 font-semibold text-primary">
-                                        Alpha
-                                        <span className="rounded-full bg-primary-subtle px-2 py-0.5 text-xs">Now</span>
-                                    </p>
-                                </div>
-                                <div className="border-t-4 border-border-3 pt-3">
-                                    <p className="text-2xl font-semibold text-foreground">Feb &apos;27</p>
-                                    <p className="mt-1 text-foreground-alt">Full</p>
-                                </div>
-                            </div>
+                        <Tile label="Launching" className="lg:col-span-4">
+                            <ol className="grid grid-cols-3 gap-3">
+                                {LAUNCH_STAGES.map(({ stage, date, status }) => (
+                                    <li
+                                        key={stage}
+                                        className={cn(
+                                            "border-t-4 pt-3",
+                                            status === "upcoming" ? "border-border-3" : "border-primary"
+                                        )}
+                                    >
+                                        <p className="text-xl font-semibold text-foreground">{date}</p>
+                                        <p
+                                            className={cn(
+                                                "mt-1 flex flex-wrap items-center gap-x-2 gap-y-1",
+                                                status === "upcoming" ? "text-foreground-alt" : "font-semibold text-primary"
+                                            )}
+                                        >
+                                            {stage}
+                                            {status === "done" && <Check className="size-4" aria-label="Done" />}
+                                            {status === "now" && (
+                                                <span className="rounded-full bg-primary-subtle px-2 py-0.5 text-xs">Now</span>
+                                            )}
+                                        </p>
+                                    </li>
+                                ))}
+                            </ol>
                             <p className="mt-auto pt-8 text-3xl font-semibold tracking-tight text-primary">
                                 $150k <span className="text-base font-medium text-foreground-alt">live revenue</span>
                             </p>

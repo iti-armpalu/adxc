@@ -43,7 +43,7 @@ const CHANNELS: Channel[] = [
     },
     {
         name: "SME self-serve",
-        status: "In Alpha",
+        status: "In Beta",
         live: true,
     },
 ];
