@@ -1,16 +1,15 @@
 "use client";
 
-import { ArrowUpRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemoVideo } from "@/components/demo/demo-video-provider";
-import { MIRO_DEMO_EMBED_URL, PROTOTYPE_URL } from "@/lib/demo";
+import { MIRO_DEMO_EMBED_URL } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 
 type Props = {
     layout?: "inline" | "stacked" | "section";
     onAction?: () => void; // e.g. close the menu sheet
     videoUrl?: string;
-    prototypeUrl?: string;
 };
 
 const wrapperClass = {
@@ -23,7 +22,6 @@ export function DemoActions({
     layout = "inline",
     onAction,
     videoUrl = MIRO_DEMO_EMBED_URL,
-    prototypeUrl = PROTOTYPE_URL,
 }: Props) {
     const { openVideo } = useDemoVideo();
     const size = layout === "section" ? "lg" : "default";
@@ -32,7 +30,6 @@ export function DemoActions({
     return (
         <div className={cn("adxc-brand flex gap-2", wrapperClass[layout])}>
             <Button
-                variant="outline"
                 size={size}
                 className={btnClass}
                 onClick={() => {
@@ -42,13 +39,6 @@ export function DemoActions({
             >
                 <Play className="size-4" />
                 Watch ADXC in action
-            </Button>
-
-            <Button size={size} asChild className={btnClass}>
-                <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" onClick={onAction}>
-                    Try it yourself
-                    <ArrowUpRight className="size-4" />
-                </a>
             </Button>
         </div>
     );
